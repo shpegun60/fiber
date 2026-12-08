@@ -1,0 +1,3 @@
+[submodule "Boot/app_core/fiber"]
+	path = Boot/app_core/fiber
+	url = https://github.com/shpegun60/fiber.git
