@@ -496,7 +496,11 @@ void fiber_port_validate_validation_cpu_state(
 	FIBER_REQUIRE(fiber_port_cpu_read_faultmask() == before->faultmask, 't');
 	FIBER_REQUIRE(fiber_port_cpu_read_psplim() == before->psplim, 'L');
 	FIBER_REQUIRE(fiber_portCPACR_REG == before->cpacr, 'e');
-	FIBER_REQUIRE(fiber_portFPCCR_REG == before->fpccr, 'E');
+	/* IRQs may advance lazy status; this NTZ port owns only ASPEN/LSPEN. */
+	const uint32_t fpccr_policy_mask =
+			fiber_portFPCCR_ASPEN_BIT | fiber_portFPCCR_LSPEN_BIT;
+	FIBER_REQUIRE(((fiber_portFPCCR_REG ^ before->fpccr) &
+			fpccr_policy_mask) == 0u, 'E');
 	/* Save preflight may precede the VSTM that completes lazy preservation. */
 	fiber_port_fpu_require_configured();
 	fiber_portCOMPILER_BARRIER();

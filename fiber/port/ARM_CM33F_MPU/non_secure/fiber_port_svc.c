@@ -9,6 +9,7 @@
  */
 
 #include "fiber_port_private.h"
+#include "../../../../context/context_api_decl.h"
 
 #define fiber_portSTRINGIFY2(_value) #_value
 #define fiber_portSTRINGIFY(_value) fiber_portSTRINGIFY2(_value)
@@ -433,10 +434,10 @@ void fiber_port_validate_first_start_linker_placement(
 #undef FIBER_CM33F_MPU_CHECK_TARGET
 	FIBER_REQUIRE(fiber_port_code_address_is_in_range(
 			layout->unprivileged_flash_start, layout->unprivileged_flash_end,
-			fiber_port_code_address((uintptr_t)&fiber_current)), 'L');
+			fiber_port_code_address((uintptr_t)&ctxrt_v1_current)), 'L');
 	FIBER_REQUIRE(fiber_port_code_address_is_in_range(
 			layout->unprivileged_flash_start, layout->unprivileged_flash_end,
-			fiber_port_code_address((uintptr_t)&fiber_schedule)), 'L');
+			fiber_port_code_address((uintptr_t)&ctxrt_v1_yield)), 'L');
 	FIBER_REQUIRE(fiber_port_code_address_is_in_range(
 			layout->unprivileged_flash_start, layout->unprivileged_flash_end,
 			fiber_port_code_address(

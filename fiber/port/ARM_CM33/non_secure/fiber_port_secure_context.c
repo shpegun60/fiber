@@ -27,7 +27,10 @@ typedef struct FiberPortAttachmentCpuState {
  * state in the selected port, never in common runtime or public storage. */
 static volatile uint32_t fiber_port_current_secure_context_handle;
 
-static FIBER_API_ATTR_SENSITIVE FIBER_GENERAL_REGS_ONLY
+/* PSP is the active C stack for an admitted Thread/PSP caller. Keep capture,
+ * validation and the query sequence in the same outer function frame; an
+ * out-of-line helper would compare its own stack depth with its caller's. */
+fiber_portFORCE_INLINE
 void fiber_port_capture_attachment_cpu_state(
 		FiberPortAttachmentCpuState *const state)
 {
@@ -43,7 +46,7 @@ void fiber_port_capture_attachment_cpu_state(
 	fiber_portCOMPILER_BARRIER();
 }
 
-static FIBER_API_ATTR_SENSITIVE FIBER_GENERAL_REGS_ONLY
+fiber_portFORCE_INLINE
 void fiber_port_validate_attachment_cpu_state(
 		const FiberPortAttachmentCpuState *const before)
 {
@@ -59,7 +62,7 @@ void fiber_port_validate_attachment_cpu_state(
 	fiber_portCOMPILER_BARRIER();
 }
 
-static FIBER_API_ATTR_SENSITIVE FIBER_GENERAL_REGS_ONLY
+fiber_portFORCE_INLINE
 uint32_t fiber_port_validate_secure_gateway(
 		const FiberPortAttachmentCpuState *const cpu_state,
 		uint32_t *const max_contexts)

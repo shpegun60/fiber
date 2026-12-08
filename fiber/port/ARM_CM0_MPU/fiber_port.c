@@ -102,23 +102,27 @@ uint8_t fiber_port_lowest_priority_encoding(void)
 static FIBER_CM0_MPU_PRIVILEGED
 void fiber_port_validate_priority_contract(void)
 {
-	volatile uint8_t *const first_user_priority =
-			(volatile uint8_t *)(uintptr_t)0xE000E400u;
+	/* ARMv6-M IPR registers support word accesses only. Preserve IRQ1-3. */
+	volatile uint32_t *const ipr0 =
+			(volatile uint32_t *)(uintptr_t)0xE000E400u;
 	const uint32_t primask = fiber_port_primask_save_disable();
 	FIBER_REQUIRE(primask == 0u, 'p');
-	const uint8_t original = *first_user_priority;
-	*first_user_priority = 0xFFu;
+	const uint32_t original = *ipr0;
+	*ipr0 = (original & ~UINT32_C(0xFF)) | UINT32_C(0xFF);
 	fiber_portDATA_SYNC_BARRIER();
 	fiber_portINST_SYNC_BARRIER();
 	fiber_portCOMPILER_BARRIER();
-	const uint8_t implemented = *first_user_priority;
-	*first_user_priority = original;
+	const uint32_t probed = *ipr0;
+	*ipr0 = original;
 	fiber_portDATA_SYNC_BARRIER();
 	fiber_portINST_SYNC_BARRIER();
 	fiber_portCOMPILER_BARRIER();
-	FIBER_REQUIRE(*first_user_priority == original, 'Q');
+	FIBER_REQUIRE(*ipr0 == original, 'Q');
 	fiber_port_primask_restore(primask);
+	FIBER_REQUIRE((probed & ~UINT32_C(0xFF)) ==
+			(original & ~UINT32_C(0xFF)), 'Q');
 
+	const uint8_t implemented = (uint8_t)probed;
 	const uint8_t expected =
 			(uint8_t)(0xFFu << (8u - __NVIC_PRIO_BITS));
 	FIBER_REQUIRE(implemented != 0u, 'Q');

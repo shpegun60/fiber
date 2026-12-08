@@ -78,8 +78,11 @@ function Test-CmsisPath {
 }
 
 function Find-CmsisCore {
-    if (Test-CmsisPath $CmsisCore) {
-        return (Resolve-Path -LiteralPath $CmsisCore).Path
+    if (-not [string]::IsNullOrWhiteSpace($CmsisCore)) {
+        if (Test-CmsisPath $CmsisCore) {
+            return (Resolve-Path -LiteralPath $CmsisCore).Path
+        }
+        throw "Explicit CMSIS core path is missing required headers: $CmsisCore"
     }
 
     $workspace = Join-Path $env:USERPROFILE "Documents\my_workspace"
@@ -128,6 +131,28 @@ function Get-DisassemblyFunctionBody {
         throw "Assembly parity cannot find $Symbol in $Path"
     }
     return $match.Groups['body'].Value
+}
+
+function Get-ExactGprTransferPattern {
+    param(
+        [ValidateSet('ldmia', 'stmia', 'ldmdb', 'stmdb')][string]$Opcode,
+        [ValidateRange(0, 15)][int]$BaseRegister,
+        [ValidateRange(1, 65535)][int]$RegisterMask,
+        [bool]$Writeback
+    )
+
+    # Objdump expands GPR lists in register order. Bind the complete mask,
+    # addressing mode, base and writeback, not merely the list's endpoints.
+    $registers = @('r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8',
+        '(?:r9|sb)', '(?:r10|sl)', '(?:r11|fp)', '(?:r12|ip)',
+        '(?:r13|sp)', '(?:r14|lr)', '(?:r15|pc)')
+    $list = @(for ($index = 0; $index -lt 16; ++$index) {
+        if (($RegisterMask -band (1 -shl $index)) -ne 0) { $registers[$index] }
+    }) -join ',[ \t]*'
+    $update = if ($Writeback) { '!' } else { '' }
+    return '(?m)^[ \t]*[0-9a-f]+:[ \t]+[0-9a-f]{4}(?:[ \t]+[0-9a-f]{4})?[ \t]+' +
+        $Opcode + '(?:\.[nw])?[ \t]+' + $registers[$BaseRegister] +
+        $update + ',[ \t]*\{' + $list + '\}[ \t]*(?:@[^\r\n]*)?\r?$'
 }
 
 function Assert-OrderedPatterns {
@@ -323,7 +348,7 @@ function Assert-ReferenceIdentity {
         [hashtable]$ExpectedFiles
     )
 
-    $commit = ((& git --no-optional-locks -C $KernelRoot rev-parse HEAD) -join "").Trim()
+    $commit = ((& git --no-optional-locks --no-replace-objects -C $KernelRoot rev-parse HEAD) -join "").Trim()
     if ($LASTEXITCODE -ne 0) {
         throw "Cannot read pinned FreeRTOS commit"
     }
@@ -334,7 +359,7 @@ function Assert-ReferenceIdentity {
     # Reject additions too: an untracked or ignored header beside a pinned
     # source can shadow the intended dependency without changing HEAD. Disable
     # optional index refresh writes; validation must never mutate the reference.
-    $status = @(& git --no-optional-locks -c core.fsmonitor=false -C $KernelRoot `
+    $status = @(& git --no-optional-locks --no-replace-objects -c core.fsmonitor=false -C $KernelRoot `
         status --porcelain=v1 --untracked-files=all --ignored=matching)
     if ($LASTEXITCODE -ne 0) {
         throw "Cannot inspect pinned FreeRTOS worktree"
@@ -343,13 +368,11 @@ function Assert-ReferenceIdentity {
         throw "Pinned FreeRTOS worktree is not clean (tracked/untracked/ignored):`n$($status -join "`n")"
     }
 
-    # Hash every tracked regular file, not just the historical SHA256 subset.
-    # This also catches consumed-header changes hidden by assume-unchanged,
-    # skip-worktree, or cached file metadata. Git applies the pinned checkout's
-    # text normalization, so a normal Windows CRLF checkout remains valid.
-    # hash-object without -w is read-only. The two non-consumed third-party
-    # submodule entries are not regular files and are not compiled by this tool.
-    $tree = @(& git --no-optional-locks -C $KernelRoot ls-tree -r HEAD)
+    # Inspect raw compiler-consumed bytes. Git status/hash-object can both hide
+    # changes through index flags and local clean filters. Only the explicit
+    # text-file policy below permits a whole-file LF-to-CRLF expansion.
+    # The two non-consumed third-party submodules are not regular inputs.
+    $tree = @(& git --no-optional-locks --no-replace-objects -C $KernelRoot ls-tree -r HEAD)
     if ($LASTEXITCODE -ne 0) {
         throw "Cannot enumerate pinned FreeRTOS tree"
     }
@@ -363,24 +386,138 @@ function Assert-ReferenceIdentity {
     if ($tracked.Count -eq 0) {
         throw "Pinned FreeRTOS tree contains no regular files"
     }
-    $actualHashes = @($tracked | ForEach-Object { $_.Path } |
-        & git --no-optional-locks -C $KernelRoot hash-object --stdin-paths)
-    if (($LASTEXITCODE -ne 0) -or ($actualHashes.Count -ne $tracked.Count)) {
-        throw "Cannot hash all pinned FreeRTOS files"
-    }
-    for ($index = 0; $index -lt $tracked.Count; ++$index) {
-        if ($actualHashes[$index] -ne $tracked[$index].Hash) {
-            throw "Pinned FreeRTOS tracked content drifted: $($tracked[$index].Path)"
+    function Read-ParityPinnedBlob {
+        param([string]$ObjectId)
+        $blobProcess.StandardInput.WriteLine($ObjectId)
+        $blobProcess.StandardInput.Flush()
+        $headerBytes = New-Object 'System.Collections.Generic.List[byte]'
+        while (($value = $blobStream.ReadByte()) -ne 10) {
+            if ($value -lt 0 -or $headerBytes.Count -ge 100) { throw 'Invalid pinned FreeRTOS blob header' }
+            $headerBytes.Add([byte]$value)
         }
+        $header = [Text.Encoding]::ASCII.GetString($headerBytes.ToArray())
+        $match = [regex]::Match($header, '\A' + $ObjectId + ' blob ([0-9]+)\z')
+        if (-not $match.Success) {
+            throw "Cannot read pinned FreeRTOS blob ${ObjectId}: $header"
+        }
+        $bytes = New-Object byte[] ([int]::Parse($match.Groups[1].Value, [Globalization.CultureInfo]::InvariantCulture))
+        $offset = 0
+        while ($offset -lt $bytes.Length) {
+            $count = $blobStream.Read($bytes, $offset, $bytes.Length - $offset)
+            if ($count -le 0) { throw "Truncated pinned FreeRTOS blob: $ObjectId" }
+            $offset += $count
+        }
+        if ($blobStream.ReadByte() -ne 10) { throw "Invalid pinned FreeRTOS blob delimiter: $ObjectId" }
+        # The batch header can retain the requested OID while replacements
+        # change its payload. Authenticate the bytes independently of Git.
+        $blobSha1 = [Security.Cryptography.SHA1]::Create()
+        try {
+            $canonicalHeader = [Text.Encoding]::ASCII.GetBytes(
+                'blob ' + $bytes.Length.ToString([Globalization.CultureInfo]::InvariantCulture) + [char]0)
+            $null = $blobSha1.TransformBlock($canonicalHeader, 0, $canonicalHeader.Length, $canonicalHeader, 0)
+            $null = $blobSha1.TransformFinalBlock($bytes, 0, $bytes.Length)
+            $payloadId = [BitConverter]::ToString($blobSha1.Hash).Replace('-', '').ToLowerInvariant()
+        } finally { $blobSha1.Dispose() }
+        if ($payloadId -cne $ObjectId) {
+            throw "Pinned FreeRTOS blob identity mismatch: expected $ObjectId, got $payloadId"
+        }
+        return ,$bytes
     }
 
+    $textExtensions = @('.asm', '.bat', '.c', '.cfg', '.cmake', '.config',
+        '.gitattributes', '.git-blame-ignore-revs', '.gitignore', '.gitmodules',
+        '.h', '.inc', '.md', '.py', '.readme', '.s', '.s26', '.s43', '.s79',
+        '.s82', '.s85', '.s90', '.sh', '.src', '.txt', '.url', '.xc', '.yaml', '.yml')
+    $sha1 = [Security.Cryptography.SHA1]::Create()
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    $utf8 = New-Object Text.UTF8Encoding($false, $true)
+    $pinnedSha256 = @{}
+    $pinnedCrLfSha256 = @{}
+    $expectedPaths = @{}
+    foreach ($relativePath in $ExpectedFiles.Keys) { $expectedPaths[$relativePath.Replace('\', '/')] = $true }
+    function Get-ParityCrLfExpansion {
+        param([string]$RelativePath, [byte[]]$Bytes)
+        $textFile = $textExtensions -contains [IO.Path]::GetExtension($RelativePath).ToLowerInvariant()
+        $textFile = $textFile -or $RelativePath -ceq '.github/CODEOWNERS'
+        if (-not $textFile -or $Bytes -contains [byte]0 -or
+                $Bytes -contains [byte]13 -or $Bytes -notcontains [byte]10) { return $null }
+        try {
+            return ,$utf8.GetBytes($utf8.GetString($Bytes).Replace("`n", "`r`n"))
+        } catch [Text.DecoderFallbackException] {
+            return $null
+        }
+    }
+    $start = New-Object Diagnostics.ProcessStartInfo
+    $start.FileName = (Get-Command git -CommandType Application -ErrorAction Stop).Source
+    $start.WorkingDirectory = $KernelRoot
+    $start.Arguments = '--no-optional-locks --no-replace-objects cat-file --batch'
+    $start.UseShellExecute = $false
+    $start.CreateNoWindow = $true
+    $start.RedirectStandardInput = $true
+    $start.RedirectStandardOutput = $true
+    $start.RedirectStandardError = $true
+    $blobProcess = New-Object Diagnostics.Process
+    $blobProcess.StartInfo = $start
+    $blobStarted = $false
+    try {
+        $null = $blobProcess.Start()
+        $blobStarted = $true
+        $blobError = $blobProcess.StandardError.ReadToEndAsync()
+        $blobStream = $blobProcess.StandardOutput.BaseStream
+        foreach ($entry in $tracked) {
+            $path = Join-Path $KernelRoot $entry.Path
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+                throw "Pinned FreeRTOS artifact is missing: $($entry.Path)"
+            }
+            $raw = [IO.File]::ReadAllBytes($path)
+            $header = [Text.Encoding]::ASCII.GetBytes("blob $($raw.Length)`0")
+            $null = $sha1.TransformBlock($header, 0, $header.Length, $header, 0)
+            $null = $sha1.TransformFinalBlock($raw, 0, $raw.Length)
+            $hash = [BitConverter]::ToString($sha1.Hash).Replace('-', '').ToLowerInvariant()
+            $sha1.Initialize()
+            $pinned = $raw
+            if ($hash -cne $entry.Hash) {
+                $pinned = Read-ParityPinnedBlob $entry.Hash
+                $expected = Get-ParityCrLfExpansion $entry.Path $pinned
+                $converted = $null -ne $expected -and $raw.Length -eq $expected.Length -and
+                    [Convert]::ToBase64String($raw) -ceq [Convert]::ToBase64String($expected)
+                if (-not $converted) {
+                    throw "Pinned FreeRTOS tracked content drifted: $($entry.Path)"
+                }
+            }
+            $pinnedSha256[$entry.Path] = [BitConverter]::ToString(
+                $sha256.ComputeHash($pinned)).Replace('-', '')
+            if ($expectedPaths.ContainsKey($entry.Path)) {
+                $expanded = Get-ParityCrLfExpansion $entry.Path $pinned
+                if ($null -ne $expanded) {
+                    $pinnedCrLfSha256[$entry.Path] = [BitConverter]::ToString(
+                        $sha256.ComputeHash($expanded)).Replace('-', '')
+                }
+            }
+        }
+    } finally {
+        try {
+            if ($blobStarted) {
+                $blobProcess.StandardInput.Close()
+                if (-not $blobProcess.WaitForExit(10000)) { $blobProcess.Kill(); $blobProcess.WaitForExit() }
+                $blobExitCode = $blobProcess.ExitCode
+            }
+        } finally { $blobProcess.Dispose() }
+        $sha1.Dispose()
+        $sha256.Dispose()
+    }
+    if ($blobExitCode -ne 0 -or $blobError.Result) { throw "Cannot read pinned FreeRTOS blobs: $($blobError.Result)" }
+
     foreach ($relativePath in $ExpectedFiles.Keys) {
-        $path = Join-Path $KernelRoot $relativePath
-        if (-not (Test-Path -LiteralPath $path)) {
+        $key = $relativePath.Replace('\', '/')
+        if (-not $pinnedSha256.ContainsKey($key)) {
             throw "Pinned FreeRTOS artifact is missing: $relativePath"
         }
-        $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
-        if ($actual -ne $ExpectedFiles[$relativePath]) {
+        $actual = $pinnedSha256[$key]
+        # Historical SHA256 pins may name the CRLF checkout form. Do not repin
+        # them: require one of the same two strictly defined pinned byte forms.
+        if ($actual -ne $ExpectedFiles[$relativePath] -and
+                $pinnedCrLfSha256[$key] -ne $ExpectedFiles[$relativePath]) {
             throw "Pinned FreeRTOS artifact drifted: $relativePath`nExpected: $($ExpectedFiles[$relativePath])`nActual:   $actual"
         }
     }
@@ -535,19 +672,19 @@ function Assert-Cm3Mechanisms {
         -Ledger $ledger
     Assert-MechanismParity -PortName "ARM_CM3" -Mechanism "first-restore" `
         -ReferenceDisassembly $pair.Reference -ReferenceSymbol "vPortSVCHandler" `
-        -ReferencePatterns @('\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*fp\}', '\bmsr\s+PSP', '\bmsr\s+BASEPRI', '\borr(\.w)?\s+lr,\s*lr,\s*#13', '\bbx\s+lr') `
+        -ReferencePatterns @((Get-ExactGprTransferPattern ldmia 0 0x0ff0 $true), '\bmsr\s+PSP', '\bmsr\s+BASEPRI', '\borr(\.w)?\s+lr,\s*lr,\s*#13', '\bbx\s+lr') `
         -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
         -FiberSymbol "SVC_Handler" `
-        -FiberPatterns @('\bmsr\s+BASEPRI', 'fiber_port_context_validate_restore', '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bmsr\s+PSP', '\bbx\s+lr') `
+        -FiberPatterns @('\bmsr\s+BASEPRI', 'fiber_port_context_validate_restore', (Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true), '\bmsr\s+PSP', '\bbx\s+lr') `
         -FiberPath $pair.FiberPath `
         -DifferenceIds @("FAP-COMMON-PROVENANCE", "FAP-COMMON-MASK-RESTORE", "FAP-CM3-EXC-RETURN") `
         -Ledger $ledger
     Assert-MechanismParity -PortName "ARM_CM3" -Mechanism "PendSV" `
         -ReferenceDisassembly $pair.Reference -ReferenceSymbol "xPortPendSVHandler" `
-        -ReferencePatterns @('\bmrs\s+r0,\s*PSP', '\bstmdb\s+r0!,\s*\{r4[^\r\n]*fp\}', '\bstr\s+r0', '\bmsr\s+BASEPRI', 'vTaskSwitchContext', '\bmsr\s+BASEPRI', '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*fp\}', '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr') `
+        -ReferencePatterns @('\bmrs\s+r0,\s*PSP', (Get-ExactGprTransferPattern stmdb 0 0x0ff0 $true), '\bstr\s+r0', '\bmsr\s+BASEPRI', 'vTaskSwitchContext', '\bmsr\s+BASEPRI', (Get-ExactGprTransferPattern ldmia 0 0x0ff0 $true), '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr') `
         -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
         -FiberSymbol "PendSV_Handler" `
-        -FiberPatterns @('\bmrs\s+r0,\s*PSP', 'fiber_port_context_validate_save_current', '\bstmdb\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bstr\s+r0', '\bmsr\s+BASEPRI', 'fiber_port_scheduler_pick_next_from_pendsv', '\bmsr\s+BASEPRI', '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr') `
+        -FiberPatterns @('\bmrs\s+r0,\s*PSP', 'fiber_port_context_validate_save_current', (Get-ExactGprTransferPattern stmdb 0 0x4ff0 $true), '\bstr\s+r0', '\bmsr\s+BASEPRI', 'fiber_port_scheduler_pick_next_from_pendsv', '\bmsr\s+BASEPRI', (Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true), '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr') `
         -FiberPath $pair.FiberPath `
         -DifferenceIds @("FAP-COMMON-SCHEDULER", "FAP-COMMON-PROVENANCE", "FAP-CM3-EXC-RETURN") `
         -Ledger $ledger
@@ -3661,19 +3798,19 @@ try {
         -Ledger $ledger
     Assert-MechanismParity -PortName $armv6Port -Mechanism "first-restore" `
         -ReferenceDisassembly $pair.Reference -ReferenceSymbol "vRestoreContextOfFirstTask" `
-        -ReferencePatterns @('\bldmia\s+r0!,\s*\{r2\}', '\bmsr\s+CONTROL', '\badds\s+r0,\s*#32', '\bmsr\s+PSP', '\bisb\b', '\bbx\s+r2\b') `
+        -ReferencePatterns @((Get-ExactGprTransferPattern ldmia 0 0x0004 $true), '\bmsr\s+CONTROL', '\badds\s+r0,\s*#32', '\bmsr\s+PSP', '\bisb\b', '\bbx\s+r2\b') `
         -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
         -FiberSymbol "SVC_Handler" `
-        -FiberPatterns @('fiber_port_context_validate_restore', '\badds\s+r0,\s*#20', '\bldmia\s+r0!,\s*\{r4[^\r\n]*r7\}', '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', '\bldmia\s+r0!,\s*\{r3[^\r\n]*r7\}', '\bbx\s+lr\b') `
+        -FiberPatterns @('fiber_port_context_validate_restore', '\badds\s+r0,\s*#20', (Get-ExactGprTransferPattern ldmia 0 0x00f0 $true), '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', (Get-ExactGprTransferPattern ldmia 0 0x00f8 $true), '\bbx\s+lr\b') `
         -FiberPath $pair.FiberPath `
         -DifferenceIds @("FAP-COMMON-PROVENANCE", "FAP-CM0-STAGED-FRAME") `
         -Ledger $ledger
     Assert-MechanismParity -PortName $armv6Port -Mechanism "PendSV" `
         -ReferenceDisassembly $pair.Reference -ReferenceSymbol "PendSV_Handler" `
-        -ReferencePatterns @('\bmrs\s+r0,\s*PSP', '\bsubs\s+r0,\s*#36', '\bstmia\s+r0!,\s*\{r3[^\r\n]*r7\}', '\bstmia\s+r0!,\s*\{r4[^\r\n]*r7\}', '\bcpsid\s+i', 'vTaskSwitchContext', '\bcpsie\s+i', '\badds\s+r0,\s*#20', '\bldmia\s+r0!', '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', '\bldmia\s+r0!', '\bbx\s+r3') `
+        -ReferencePatterns @('\bmrs\s+r0,\s*PSP', '\bsubs\s+r0,\s*#36', (Get-ExactGprTransferPattern stmia 0 0x00f8 $true), (Get-ExactGprTransferPattern stmia 0 0x00f0 $true), '\bcpsid\s+i', 'vTaskSwitchContext', '\bcpsie\s+i', '\badds\s+r0,\s*#20', (Get-ExactGprTransferPattern ldmia 0 0x00f0 $true), '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', (Get-ExactGprTransferPattern ldmia 0 0x00f8 $true), '\bbx\s+r3') `
         -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
         -FiberSymbol "PendSV_Handler" `
-        -FiberPatterns @('\bmrs\s+r0,\s*PSP', 'fiber_port_context_validate_save_current', '\bsubs\s+r0,\s*#36', '\bstmia\s+r0!,\s*\{r3[^\r\n]*r7\}', '\bstmia\s+r0!,\s*\{r4[^\r\n]*r7\}', '\bmrs\s+r3,\s*PRIMASK', '\bcpsid\s+i', 'fiber_port_scheduler_pick_next_from_pendsv', '\bmsr\s+PRIMASK,\s*r3', '\badds\s+r0,\s*#20', '\bldmia\s+r0!', '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', '\bldmia\s+r0!', '\bbx\s+lr') `
+        -FiberPatterns @('\bmrs\s+r0,\s*PSP', 'fiber_port_context_validate_save_current', '\bsubs\s+r0,\s*#36', (Get-ExactGprTransferPattern stmia 0 0x00f8 $true), (Get-ExactGprTransferPattern stmia 0 0x00f0 $true), '\bmrs\s+r3,\s*PRIMASK', '\bcpsid\s+i', 'fiber_port_scheduler_pick_next_from_pendsv', '\bmsr\s+PRIMASK,\s*r3', '\badds\s+r0,\s*#20', (Get-ExactGprTransferPattern ldmia 0 0x00f0 $true), '\bmsr\s+PSP', '\bsubs\s+r0,\s*#36', (Get-ExactGprTransferPattern ldmia 0 0x00f8 $true), '\bbx\s+lr') `
         -FiberPath $pair.FiberPath `
         -DifferenceIds @("FAP-COMMON-SCHEDULER", "FAP-COMMON-PROVENANCE", "FAP-COMMON-MASK-RESTORE") `
         -Ledger $ledger
@@ -4243,17 +4380,17 @@ try {
         Assert-MechanismParity -PortName $floatingPort.Name `
             -Mechanism "first-restore" -ReferenceDisassembly $pair.Reference `
             -ReferenceSymbol "vPortSVCHandler" `
-            -ReferencePatterns @('\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bmsr\s+PSP', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
+            -ReferencePatterns @((Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true), '\bmsr\s+PSP', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
             -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
             -FiberSymbol "SVC_Handler" `
-            -FiberPatterns @('\bmsr\s+BASEPRI', 'fiber_port_context_validate_restore', '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bmsr\s+PSP', '\bbx\s+lr') `
+            -FiberPatterns @('\bmsr\s+BASEPRI', 'fiber_port_context_validate_restore', (Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true), '\bmsr\s+PSP', '\bbx\s+lr') `
             -FiberPath $pair.FiberPath `
             -DifferenceIds @("FAP-COMMON-PROVENANCE", "FAP-COMMON-MASK-RESTORE", "FAP-FP-VALIDATION") `
             -Ledger $ledger
         $referencePendSvPatterns = @(
             '\bmrs\s+r0,\s*PSP', '\btst(\.w)?\s+lr,\s*#16',
             '\bvstmdb(eq)?\s+r0!,\s*\{s16-s31\}',
-            '\bstmdb\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bstr\s+r0')
+            (Get-ExactGprTransferPattern stmdb 0 0x4ff0 $true), '\bstr\s+r0')
         if ($floatingPort.Errata) {
             $referencePendSvPatterns += @('\bcpsid\s+i', '\bmsr\s+BASEPRI', '\bcpsie\s+i')
         } else {
@@ -4261,7 +4398,7 @@ try {
         }
         $referencePendSvPatterns += @(
             'vTaskSwitchContext', '\bmsr\s+BASEPRI',
-            '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}',
+            (Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true),
             '\btst(\.w)?\s+lr,\s*#16',
             '\bvldmia(eq)?\s+r0!,\s*\{s16-s31\}',
             '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr')
@@ -4269,7 +4406,7 @@ try {
             '\bmrs\s+r0,\s*PSP', 'fiber_port_context_validate_save_current',
             '\btst(\.w)?\s+lr,\s*#16',
             '\bvstmdb(eq)?\s+r0!,\s*\{s16-s31\}',
-            '\bstmdb\s+r0!,\s*\{r4[^\r\n]*lr\}', '\bstr\s+r0')
+            (Get-ExactGprTransferPattern stmdb 0 0x4ff0 $true), '\bstr\s+r0')
         if ($floatingPort.Errata) {
             $fiberPendSvPatterns += @('\bmrs\s+(ip|r12),\s*PRIMASK', '\bcpsid\s+i', '\bmsr\s+BASEPRI', '\bmsr\s+PRIMASK,\s*(ip|r12)')
         } else {
@@ -4277,7 +4414,7 @@ try {
         }
         $fiberPendSvPatterns += @(
             'fiber_port_scheduler_pick_next_from_pendsv', '\bmsr\s+BASEPRI',
-            '\bldmia(\.w)?\s+r0!,\s*\{r4[^\r\n]*lr\}',
+            (Get-ExactGprTransferPattern ldmia 0 0x4ff0 $true),
             '\btst(\.w)?\s+lr,\s*#16',
             '\bvldmia(eq)?\s+r0!,\s*\{s16-s31\}',
             '\bmsr\s+PSP', '\bisb\b', '\bbx\s+lr')
@@ -5709,10 +5846,10 @@ try {
         Assert-MechanismParity -PortName $mpuPort.Name `
             -Mechanism "first-restore" -ReferenceDisassembly $pair.Reference `
             -ReferenceSymbol "prvRestoreContextOfFirstTask" `
-            -ReferencePatterns @('\bmsr\s+MSP', '\bdmb\b', '\bldmia(\.w)?\s+r2!', '\bstmia(\.w)?\s+r0', '\bdsb\b', '\bldmdb\s+r1!', '\bmsr\s+PSP', '\bstmia(\.w)?\s+r0', '\bldmdb\s+r1!', '\bmsr\s+CONTROL', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
+            -ReferencePatterns @('\bmsr\s+MSP', '\bdmb\b', (Get-ExactGprTransferPattern ldmia 2 0x0ff0 $true), (Get-ExactGprTransferPattern stmia 0 0x0ff0 $false), '\bdsb\b', (Get-ExactGprTransferPattern ldmdb 1 0x0ff1 $true), '\bmsr\s+PSP', (Get-ExactGprTransferPattern stmia 0 0x0ff0 $false), (Get-ExactGprTransferPattern ldmdb 1 0x4ff8 $true), '\bmsr\s+CONTROL', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
             -ReferencePath $pair.ReferencePath -FiberDisassembly $pair.Fiber `
             -FiberSymbol "fiber_port_restore_first_context_from_svc" `
-            -FiberPatterns @('\bmsr\s+MSP', '\bldmdb\s+r1!', '\bmsr\s+PSP', '\bstmia(\.w)?\s+r0', '\bldmdb\s+r1!', '\bmsr\s+CONTROL', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
+            -FiberPatterns @('\bmsr\s+MSP', (Get-ExactGprTransferPattern ldmdb 1 0x0ff1 $true), '\bmsr\s+PSP', (Get-ExactGprTransferPattern stmia 0 0x0ff0 $false), (Get-ExactGprTransferPattern ldmdb 1 0x4ff8 $true), '\bmsr\s+CONTROL', '\bmsr\s+BASEPRI', '\bbx\s+lr') `
             -FiberPath $pair.FiberPath `
             -DifferenceIds @("FAP-COMMON-PROVENANCE", "FAP-MPU-PROTECTED-FRAME", "FAP-MPU-FIRST-ACTIVATION-SPLIT") `
             -Ledger $ledger
@@ -5736,21 +5873,23 @@ try {
             $fiberPendSv += @('\bvstmia(eq)?\s+r1!,\s*\{s16-s31\}', '\bvldmia(eq)?\s+r0,\s*\{s0-s16\}', '\bvstmia(eq)?\s+r1!,\s*\{s0-s16\}')
         }
         $referencePendSv += @(
-            '\bstmia(\.w)?\s+r1!,\s*\{r3[^\r\n]*lr\}',
-            '\bldmia(\.w)?\s+r0,\s*\{r4[^\r\n]*fp\}',
-            '\bstmia(\.w)?\s+r1!,\s*\{r0[^\r\n]*fp\}',
+            (Get-ExactGprTransferPattern stmia 1 0x4ff8 $true),
+            (Get-ExactGprTransferPattern ldmia 0 0x0ff0 $false),
+            (Get-ExactGprTransferPattern stmia 1 0x0ff1 $true),
             '\bmsr\s+BASEPRI', 'vTaskSwitchContext', '\bmsr\s+BASEPRI',
-            '\bdmb\b', '\bldmia(\.w)?\s+r2!', '\bstmia(\.w)?\s+r0',
-            '\bldmdb\s+r1!', '\bmsr\s+PSP', '\bstmia(\.w)?\s+r0',
-            '\bldmdb\s+r1!', '\bmsr\s+CONTROL')
+            '\bdmb\b', (Get-ExactGprTransferPattern ldmia 2 0x0ff0 $true), (Get-ExactGprTransferPattern stmia 0 0x0ff0 $false),
+            (Get-ExactGprTransferPattern ldmdb 1 0x0ff1 $true), '\bmsr\s+PSP', (Get-ExactGprTransferPattern stmia 0 0x0ff0 $mpuPort.HasFp),
+            (Get-ExactGprTransferPattern ldmdb 1 0x4ff8 $true), '\bmsr\s+CONTROL')
+        $fiberSaveBase = if ($mpuPort.HasFp) { 1 } else { 3 }
+        $fiberSpecialMask = if ($mpuPort.HasFp) { 0x4ff8 } else { 0x4ff4 }
         $fiberPendSv += @(
-            '\bstmia(\.w)?\s+r[13]!,\s*\{r[23][^\r\n]*lr\}',
-            '\bldmia(\.w)?\s+r0,\s*\{r4[^\r\n]*fp\}',
-            '\bstmia(\.w)?\s+r[13]!,\s*\{r0[^\r\n]*fp\}',
+            (Get-ExactGprTransferPattern stmia $fiberSaveBase $fiberSpecialMask $true),
+            (Get-ExactGprTransferPattern ldmia 0 0x0ff0 $false),
+            (Get-ExactGprTransferPattern stmia $fiberSaveBase 0x0ff1 $true),
             '\bmsr\s+BASEPRI', 'fiber_port_scheduler_pick_next_from_pendsv',
             '\bcpsid\s+i', 'fiber_port_mpu_switch_to_context',
-            '\bmsr\s+BASEPRI', '\bldmdb\s+r1!', '\bmsr\s+PSP',
-            '\bstmia(\.w)?\s+r0', '\bldmdb\s+r1!', '\bmsr\s+CONTROL')
+            '\bmsr\s+BASEPRI', (Get-ExactGprTransferPattern ldmdb 1 0x0ff1 $true), '\bmsr\s+PSP',
+            (Get-ExactGprTransferPattern stmia 0 0x0ff0 $mpuPort.HasFp), (Get-ExactGprTransferPattern ldmdb 1 0x4ff8 $true), '\bmsr\s+CONTROL')
         if ($mpuPort.HasFp) {
             $referencePendSv += @('\bvldmdb(eq)?\s+r1!,\s*\{s0-s16\}', '\bvstmia(eq)?\s+r0!,\s*\{s0-s16\}', '\bvldmdb(eq)?\s+r1!,\s*\{s16-s31\}')
             $fiberPendSv += @('\bvldmdb(eq)?\s+r1!,\s*\{s0-s16\}', '\bvstmia(eq)?\s+r0!,\s*\{s0-s16\}', '\bvldmdb(eq)?\s+r1!,\s*\{s16-s31\}')

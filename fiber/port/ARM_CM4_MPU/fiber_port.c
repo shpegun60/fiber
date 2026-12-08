@@ -525,7 +525,7 @@ typedef struct FiberPortMpuSchedulerCpuState {
 	uint32_t mpu_rnr;
 	uint32_t memfault_enabled;
 	uint32_t cpacr;
-	uint32_t fpccr;
+	uint32_t fpccr_contract;
 } FiberPortMpuSchedulerCpuState;
 
 static FIBER_CM4_MPU_PRIVILEGED
@@ -546,7 +546,10 @@ void fiber_port_capture_scheduler_cpu_state(
 	state->memfault_enabled =
 			fiber_portSCB_SHCSR_REG & fiber_portSCB_MEMFAULTENA_BIT;
 	state->cpacr = fiber_portSCB_CPACR_REG;
-	state->fpccr = fiber_portFPU_FPCCR_REG;
+	/* Nested exceptions can update FPCCR's historical allocation fields. */
+	state->fpccr_contract = fiber_portFPU_FPCCR_REG &
+			(fiber_portFPCCR_ASPEN_BIT | fiber_portFPCCR_LSPEN_BIT |
+			 fiber_portFPCCR_LSPACT_BIT);
 	fiber_portCOMPILER_BARRIER();
 }
 
@@ -569,7 +572,14 @@ void fiber_port_validate_scheduler_cpu_state(
 			fiber_portSCB_MEMFAULTENA_BIT) ==
 			before->memfault_enabled, 'M');
 	FIBER_REQUIRE(fiber_portSCB_CPACR_REG == before->cpacr, 'e');
-	FIBER_REQUIRE(fiber_portFPU_FPCCR_REG == before->fpccr, 'E');
+	const uint32_t fpccr = fiber_portFPU_FPCCR_REG;
+	const uint32_t policy = fiber_portFPCCR_ASPEN_BIT |
+			fiber_portFPCCR_LSPEN_BIT;
+	FIBER_REQUIRE((fpccr & policy) ==
+			(before->fpccr_contract & policy), 'E');
+	/* Preserve the phase's LSPACT contract independently of policy/history. */
+	FIBER_REQUIRE((fpccr & fiber_portFPCCR_LSPACT_BIT) ==
+			(before->fpccr_contract & fiber_portFPCCR_LSPACT_BIT), 'E');
 	fiber_portCOMPILER_BARRIER();
 }
 

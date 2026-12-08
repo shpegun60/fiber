@@ -13,6 +13,7 @@
 
 #include "fiber_port_private.h"
 #include "../../../fiber_panic.h"
+#include "../../../../context/context_api_decl.h"
 
 #define fiber_portSTRINGIFY2(_value) #_value
 #define fiber_portSTRINGIFY(_value) fiber_portSTRINGIFY2(_value)
@@ -26,6 +27,10 @@
 	fiber_portUNPRIVILEGED_FUNCTION
 
 FIBER_PORT_CONTEXT_COHORT_DEFINE();
+
+/* Cover every architectural exception slot, including external IRQs that
+ * first-start validation does not otherwise read. */
+enum { FIBER_CM33_MPU_VECTOR_STORAGE_BYTES = 512u * 4u };
 
 /* Thread-mode common helpers must remain executable by an unprivileged fiber.
  * They access neither protected context storage nor privileged scheduler state. */
@@ -124,6 +129,11 @@ void fiber_port_validate_runtime_vector_source(
 	FIBER_REQUIRE(raw_vtor == vector_base, 'V');
 	FIBER_REQUIRE((vector_base &
 			((uintptr_t)fiber_portVECTOR_ALIGNMENT - 1u)) == 0u, 'V');
+	FIBER_REQUIRE(vector_base <= UINTPTR_MAX -
+			FIBER_CM33_MPU_VECTOR_STORAGE_BYTES, 'V');
+	FIBER_REQUIRE(fiber_port_range_contains(layout->privileged_flash_start,
+				layout->privileged_flash_end, vector_base,
+				vector_base + FIBER_CM33_MPU_VECTOR_STORAGE_BYTES), 'V');
 
 	const uintptr_t actual_svc =
 			(uintptr_t)fiber_port_read_vector_slot(fiber_portVECTOR_INDEX_SVC);
@@ -151,6 +161,8 @@ void fiber_port_validate_runtime_vector_source(
 	FIBER_REQUIRE(initial_msp >= layout->privileged_sram_start +
 			FIBER_PORT_EXC_BASE_BYTES, 'P');
 	FIBER_REQUIRE(initial_msp <= layout->privileged_sram_end, 'P');
+	FIBER_REQUIRE((uintptr_t)fiber_portSCB_VTOR_REG == raw_vtor, 'V');
+	FIBER_REQUIRE((uintptr_t)fiber_port_read_initial_msp() == initial_msp, 'P');
 }
 
 static FIBER_CM33_MPU_PRIVILEGED
@@ -221,8 +233,8 @@ void fiber_port_validate_runtime_linker_placement(
 	 * check the externally visible entries here as the board-side fail-closed
 	 * counterpart to the synthetic ELF range audit. */
 	const uintptr_t unprivileged_targets[] = {
-		fiber_port_code_address((uintptr_t)&fiber_current),
-		fiber_port_code_address((uintptr_t)&fiber_schedule),
+		fiber_port_code_address((uintptr_t)&ctxrt_v1_current),
+		fiber_port_code_address((uintptr_t)&ctxrt_v1_yield),
 		fiber_port_code_address(
 			(uintptr_t)&fiber_port_runtime_memory_barrier)
 	};

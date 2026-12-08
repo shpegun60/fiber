@@ -1,5 +1,113 @@
 # Generated Assembly Parity With FreeRTOS
 
+## Current CM3 O2-LTO Archive Link Controls
+
+The additive `cm3_current_lto_archive_links/` component completes a fresh
+positive archive-LTO reproduction and five causal negative links. Thirty
+managed commands pass; the positive raw ELF and load image match the admitted
+native baseline. The reverse-ABI control replaces state member1 within a newly
+indexed six-member archive, binding five unchanged payloads, actual changed
+bytes and the v2-only index. Private-cohort, storage and duplicate-handler
+controls all reject for their exact intended cause without a final image.
+
+GNU's actual duplicate diagnostic names only `03-fiber_port.o`, not its archive.
+The final closed grammar records that limit. Separate raw member/index/plugin
+definitions and exact linker inputs bind the original provider; no diagnostic
+archive-path proof is invented. An initial actual grammar FAIL and an initial
+host forced-flag FAIL are retained. The final recipe guard requires the exact
+captured twenty-one-token argv before removing only `-v`.
+
+Final actual closing covers 5,949 input bindings and 1,016 output artifacts.
+Separate host suites pass twelve raw-archive, eight diagnostic and ten driver
+methods. This is native load reproduction/link-control evidence, not a new
+reference compilation, assembly comparison, whole-slot isolation, attribute
+effect, full semantic ABI, whole-cell, CI or hardware result. Required-cell
+credit stays zero. Runtime C/ASM, context layout and public5/port8 are unchanged.
+Exact local receipts and historical failures are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#current-cm3-o2-lto-archive-link-controls`.
+
+## Current CM3 O2-LTO Archive Declaration Probes
+
+The additive `cm3_current_lto_archive_abi/` component readmits the actual
+current-E9 native/reference archive captures and runs five native typed probes.
+The fresh final attempt passes twelve managed commands: five discoveries, five
+compiles and two slim-IR inspections. Two declaration/type/attribute probes
+compile; current-slot read, write and address probes reject for the exact
+undeclared-symbol cause without an object. Same-attempt CPP bytes retain the
+canonical header origins. All 5,717 hash/physical inputs close.
+
+Separate pure and driver host suites pass fourteen plus eight methods. An
+independent report review finds and fixes missing closure-map/count validation
+before the final fresh attempt; the earlier attempt and its original hashes
+remain historical. Accepted declaration probes do not prove attribute effects,
+LTO body semantics or reference equivalence. Positive archive reproduction and
+five negative-link controls are still required; whole-cell credit is zero.
+Receipts and limits are in
+`PORT_ARCHITECTURE_AUDIT.md#current-cm3-o2-lto-archive-declaration-probes`.
+Runtime C/ASM, context layout and public5/port8 are unchanged.
+
+## Current CM3 O2-LTO Archive Runtime Bindings
+
+The additive `cm3_current_lto_archive_bindings/witness.py` now recomputes native
+runtime bindings from the actual current-E9 archive captures. Its fresh CLI
+replay passes both own-machine final twins: 30 mandatory definitions, three
+additional consumer extents, eight forward and four reverse providers, five
+selected reverse references, two cold anchor reads, three startup vector
+relocations and seven pointer-table roles per twin. The ordinary twin has no
+applied relocation metadata; the emitted twin retains the selected 10+7 roles.
+
+Admission reconstructs the actual 66 native and 41 reference archive commands.
+The reference capture supplies provenance only, not reference binding parity.
+New archive-specific composition reuses frozen low-level predicates and the
+`Bindings` class, without invoking or relabeling direct-only audit verdicts.
+The replay closes 5,706 input bindings and retains immutable sources/binaries.
+Separate host suites pass 24 methods (eight pure, eight report/proof-contract
+and eight CLI/seal/recovery); they are synthetic evidence, not actual-capture
+mutation or execution credit. Independent retained-evidence audit verifies the
+actual 613-artifact output and all recorded input bindings without drift.
+
+This is a runtime-binding component, not complete callable ABI, slot isolation,
+body semantics, a new mutation campaign or a whole cell. Required-cell credit
+remains integer zero. Exact scope and receipts are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#current-cm3-o2-lto-archive-runtime-bindings`.
+Runtime C/ASM, context layout and public5/port8 are unchanged.
+
+## Current CM3 O2-LTO Archive Root And Protocol Replay
+
+The new `cm3_current_lto_archive_replay/witness.py` admits the actual current-E9
+archive captures and reuses the unchanged archive root/protocol checker. Fresh
+execution passes six machine-to-final roots, three mechanisms and all 32
+transport plus two coherent canonical controls. It reconstructs the actual
+66/41 native/reference command recipes, archive providers, index/member bytes,
+map extraction, LTRANS machines and own-side final twins before reading roots.
+The current native/reference producer and ordinary Seed identities are admitted
+independently; no historical constructor or direct-route verdict substitutes.
+
+The actual replay closes 5,870 hash/physical input bindings and records the
+existing six policy difference IDs. This is the scalar p4/b16 CM3 O2-LTO archive
+root/protocol result only, not whole-runtime ABI, C/callee/source/instruction
+equivalence, a whole cell, CPU execution, hosted CI or board validation.
+Required-cell credit remains zero. Exact receipts and development failures are
+in `PORT_ARCHITECTURE_AUDIT.md#current-cm3-o2-lto-archive-root-and-protocol-replay`.
+
+## Current CM3 O2-LTO Archive Capture
+
+The additive `cm3_current_lto_archive/capture.py` frontend now captures actual
+current-E9 native/reference archive builds for the CM3 scalar p4/b16 cohort.
+Both fresh CLI attempts pass: nine native TUs/eight slim IR objects with six
+archived members and 66 commands; four reference TUs/three slim IR objects with
+one pinned port member and 41 commands. Each side retains two final ELF twins,
+two executable LTRANS objects, actual archive/index/extracted bytes, link maps,
+worker identities and combined hash/physical input closing.
+
+This is capture, not a new final-root or mechanism comparison. Its integer
+required-cell credit remains zero. Existing direct-LTO joins and historical
+archive witnesses do not automatically qualify these new archive captures.
+Independent host controls pass 17/17; the exact receipt hashes, admission and
+limitations are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#current-cm3-o2-lto-archive-capture`.
+Runtime C/ASM, frame layout, public5/port8 and the FreeRTOS pin are unchanged.
+
 ## Pinned CM3 Reference Final Images At Five Optimizations
 
 The separate CM3 reference producer builds the unchanged pinned
@@ -4137,3 +4245,709 @@ input/physical/source/dependency-tree accounting and closing; details and local
 receipt hashes are recorded in `PORT_ARCHITECTURE_AUDIT.md` below the qualifier
 source checkpoint. This is bounded static software evidence, not complete
 IR/import/instruction/ABI semantics, archive, hosted CI, hardware or global freeze.
+
+## Current CM3 Archive Isolation
+
+The additive `cm3_current_lto_archive_isolation` pure adapters keep archive
+substitution and merged-machine slot obligations separate. The archive helper
+binds supplied common payloads 0/1/2, preserves runtime payloads 3/4/5 and the
+complete ordered symbol/member index, using each archive's own header offsets.
+The slot helper executes frozen low-level body/REL predicates and constructs
+its own archive-facing result; it never relabels the frozen direct inspector.
+
+The final parent host suites pass 34 methods: twelve archive methods/150
+synthetic cases, ten slot methods and twelve driver methods. Independent
+read-only audit verifies their exact file membership, every recorded size/hash,
+source copies and closing. These host tests do not admit captures or compile.
+
+The separate actual E4 attempt at
+`C:/fz-current-cm3-lto-archive-isolation-20261110-e4` passes all thirteen managed
+commands. It recompiles common0/1/2 without CMSIS/port headers as genuine slim
+IR, rebuilds the six-member archive preserving runtime3/4/5 and all 48 ordered
+index rows, and links ordinary/emitted twins through inputs8/7/6/archive.
+Three load-image comparisons are identical. Original and isolated emitted
+machines independently pass six common-body and eight-slot-reference checks.
+All 5,753 input bindings and 619 source copies close.
+
+The initial actual E1 FAIL exposed a checker assumption, not a demonstrated
+runtime defect: archive LTO places scheduler user at BSS offset92 rather than
+the direct template's offset16. The archive checker now derives only seven
+prescribed state operands from independently bound named local ELF/map objects,
+then retains exact whole-body instruction/REL checks. Layouts16/92 and coherent
+wrong-offset mutants are covered. A separate receipt-order guard now requires
+exact original8/7/6 paths/hashes and startup8; equal reordered twin lists fail.
+Failed and superseded receipts remain historical, never rewritten or promoted.
+Exact source/run/host hashes are in `PORT_ARCHITECTURE_AUDIT.md`.
+
+Runtime C/ASM, public5/port8, frozen helpers and the FreeRTOS pin remain unchanged.
+Reference remains provenance only in this component. Complete attribute-effect,
+reference-parity and whole-cell composition, global optimization coverage, CI
+and hardware gates remain separate; required-cell credit remains zero.
+
+## Current CM3 Archive Common Attribute Effects
+
+The additive `cm3_current_lto_archive_attributes/controls.py` now admits the
+current paired archive producer rather than the old direct capture. It reuses
+only pinned compiler utilities and bounded pure predicates, with its own
+orchestration, immutable reader, phases, failure revocation and verdict. A
+caller-owned lexical facade maps the historical worker utility's stable_path
+spelling to the admitted stable function without mutating frozen modules.
+
+Actual E1 at `C:/fz-current-cm3-archive-attributes-20261110-e1` exits zero after
+45 managed commands, eight genuine hostile slim-IR compilations and six real
+relocatable LTO lowerings. Both aggregate and worker machines cover the fourteen
+required common roots and three Thread placements. Three private declaration/
+definition annotation controls expose the intended effects and reject under
+the unchanged protected predicate in both machine roles. The protected/ordinary
+dispatcher pair verifies bounded suppression versus all five requested active
+families. The six raw options reach actual LTRANS; only libgcov auto-linking is
+removed by the exact existing single-conditional specs adapter.
+
+Fourteen synthetic driver methods pass; the original twelve-method host attempt
+retains two failures and one error caused by test models for the admission
+facade, argparse return and mocked reader guard. The actual driver/contract do
+not change between that host attempt and the passing one. Independent read-only
+host accounting confirms all retained bytes, source copies, physical tuples and
+the actual fourteen-method unittest log. Exact source/run hashes and closing
+details are recorded in `PORT_ARCHITECTURE_AUDIT.md`.
+
+The actual run closes 5,856 input hash/physical bindings, 617 captured sources
+and six bootstrap sources. It performs no fresh archive or final executable
+link. Ordinary cold registration is not transitively protected. Reference is
+admitted provenance only; historical direct leaf labels do not grant direct or
+archive qualification. Selected-port policy, final native/reference parity and
+same-capture whole-cell composition remain pending. Required-cell credit stays
+zero; all 2,774 required keys and 26 backlog entries remain visible. Runtime
+C/ASM, layouts, public5/port8, frozen helpers and the reference pin are unchanged.
+
+## Current CM3 Archive Selected-Payload Adapter
+
+The next component has an additive pure `archive.py` under
+`cm3_current_lto_archive_port_policy/`. It binds supplied selected payloads3/4/5
+while preserving original common0/1/2 and every ordered symbol/member index row
+at the replacement archive's own offsets. It allows byte-identical replacements
+and has no Status verdict or compiler/extraction/IR/ABI/policy claim.
+
+Its contract preserves the existing selected-port compiler-policy obligations,
+but requires a fresh archive route rather than standalone object substitution.
+Actual WPA response entries must bind application7, expectation6 and all six
+archive@data-offset payloads; the old direct .o-list filter is not sufficient.
+Compiler/worker/final-image policy evidence and the enclosing driver remain
+pending. Synthetic adapter controls do not discharge those obligations.
+
+The final adapter-only host E2 passes thirteen methods/163 synthetic cases and
+retains its actual unittest stream plus opening/two-closing source physical
+tuples. Parent read-only raw accounting verifies 648 manifested files/650 total,
+five current-equal source copies, thirteen logged ok methods/final OK and all
+163 case records. Initial E1 has no retained unittest transcript; it is kept
+unchanged rather than supplied a reconstructed historical log. The leaf itself
+does not change between attempts. No compiler or policy measurement follows.
+
+## Current CM3 Archive Selected-Port Compiler Policy
+
+The enclosing `cm3_current_lto_archive_port_policy/controls.py` implements its
+own 37-command plan rather than inheriting the old direct-link verdict. Final
+driver host E2 passes eleven methods with source closure and 190 manifested
+artifacts; initial host E1's recovery-expectation failure remains retained.
+The eighteen-method/517-case pure WPA adapter host and thirteen-method/163-case
+payload adapter host remain separate synthetic evidence.
+
+Actual E2 at `_artifacts/fiber/cmp2` relative to the experiments workspace
+completes exit0 with five actual slim-IR compilations, three actual lowerings,
+one deterministic replacement archive and one final executable. Original common
+members0/1/2 remain byte-identical; selected3/4/5 bind the new policy IRs. Final
+startup8/application7/expectation6/archive inputs contain no standalone rescue.
+The actual WPA response binds the two explicit IRs and six own archive payload
+offsets. All eleven phases pass, primary/closing errors are empty and the own
+reader records selected/stress/final machine evidence and three transfer roots.
+
+Parent read-only accounting confirms 818 manifest entries/819 total files,
+37 journals/74 stdout-stderr streams, 5,797 input hash/physical bindings,
+622 source copies, fourteen bootstrap sources and 49 executed reader records.
+This accounting is not a replay of machine or suppression predicates.
+
+Initial actual E1 remains FAIL with `OSError: [Errno 22] Invalid argument`.
+Its 37 tool commands and retained bytes are intact, but no traceback identifies
+the exact failing operation. The later redirected-log E2 passes without changing
+the driver or contract; that does not retroactively promote E1 or prove its
+failure was specifically stdout. No old 7,999-case qualification is rerun.
+
+Same-capture full-cell composition remains pending. The reviewed process-free
+`final.py` implements role derivation and six-root replay for the supported-policy
+final; six pure host methods pass. Its enclosing `final_replay.py` has eleven
+host methods for admission/seal/pin/physical checks and an actual E3 terminal
+exit0 at workspace `_artifacts/fiber/cmfr3`. E3 independently admits the policy
+bundle and original paired captures, binds its five generated native roles to
+actual artifact/command ownership, and executes the six-root canonical join
+through immutable byte and text readers. Exact compiled bootstrap bytes, 5,941
+input hash/physical bindings, 626 source copies and 57 reader records close.
+
+Parent raw accounting verifies 641 manifested files/642 total, all input
+bindings, twelve binary-role copies and all 57 executed reader buffers. This is
+not a new compiler, predicate, source-to-machine or hardware rerun. Initial E1
+remains FAIL and E2 remains scoped historical evidence predating the two final
+provenance guards; no receipt is rewritten. That actual E3 is positive-only:
+its later same-final fresh controls are recorded separately below, not
+inherited by the positive replay. Complete component composition remains
+pending. CPU, board, CI, other optimizations and global
+freeze remain unqualified. Required-cell credit stays zero and all 2,774
+required keys/26 backlog records remain present.
+
+The independent 2026-11-13 review also identifies fresh MPU integration and
+validation-oracle issues. Their repair and regression evidence are separate
+from this captured CM3 component; a bounded PASS is not a clean-library claim.
+
+The later additive `final_controls.py` closes the same-final negative-control
+component separately. Final E3 at workspace `_artifacts/fiber/cmfc3` exits0
+after replaying the same actual policy-owned final/worker/map/reference roles,
+the six-root positive join, 32 transport controls and two coherent-SVC
+canonical controls. All 172 private copies and eighty reference pre-parser
+physical identities close; all four coherent transport cases establish their
+intended immutable-reader coherence. No earlier verdict is reused.
+
+The final enclosure has 41 separate pure host methods. Parent raw accounting
+verifies its actual E3's 815 manifest entries/816 total files, 5,943 input
+hash/physical bindings, 628 source copies, 61 reader-buffer bindings, twelve
+binary copies and all declared private edits. Actual E1 remains FAIL from an
+enclosure-only equal-length-edit assumption. Actual E2 passes before the final
+file-ID/invocation repair; neither history is rewritten. Exact evidence hashes
+are recorded in `PORT_ARCHITECTURE_AUDIT.md#selected-policy-final-fresh-controls`.
+
+This completes only that selected-final root/control component. Full same-final
+runtime binding/ABI/isolation/attribute composition and whole-cell acceptance
+remain pending. No runtime C/ASM, frozen reader or pinned FreeRTOS source
+changes occur in this slice. Required-cell credit remains zero; other
+optimization cells, hosted CI, global freeze and hardware are not qualified.
+
+The subsequent additive `bindings_replay.py` independently recomputes native
+runtime/provider bindings on the selected-policy final and its own generated
+machine, map and startup object. It reuses unchanged low-level binding/link
+predicates, not the old terminal verdict or its ordinary twin. Attribute text
+from the admitted original capture is usable only after exact raw
+`.ARM.attributes`/semantic-header equality with the corresponding new ELF.
+The actual command-60/63 journals, complete stdout and empty stderr are bound
+to that original capture; no other old readelf fields become authority.
+
+Actual E1 at workspace `_artifacts/fiber/cmfb1` exits0 with thirty mandatory
+definitions, eight forward/four reverse providers, five selected reverse
+references, two cold anchor reads, three original vector relocations and
+seven pointer-table roles. Five overlapping root/binding origin records agree
+exactly. Parent raw accounting verifies 654 manifest entries/655 total files,
+5,944 input hash/physical bindings, 629 source copies, 61 reader records,
+sixteen binary-role copies and six producer files. A separate host E2 passes
+32 methods/543 diagnostic rejection events; failed synthetic E1 is preserved.
+Hashes and scope are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#selected-policy-final-runtime-bindings`.
+
+This closes only the selected-final native binding component. It does not
+claim an ordinary twin, complete typed/call-graph ABI semantics, reference
+binding equivalence or credit for the separate negative controls. Same-final
+isolation/attribute composition and whole-cell acceptance remain pending.
+No compiler, CPU or board is run by this replay, and no runtime C/ASM or frozen
+reader is changed. Required-cell credit remains zero.
+
+The additive `isolation_replay.py` subsequently applies the unchanged archive
+slot inspector to that same selected machine/final/map, with the actual
+captured source3 and policy-owned machine-producing assembly as two extra
+immutable roles. Actual E1 at workspace `_artifacts/fiber/cmfi1` exits0 with
+six complete fixed common-body protocols, two handler load-pairs, five common
+loads, one publisher store and eight original/applied slot references.
+Five overlapping slot/common origins agree with fresh runtime bindings;
+canonical root/binding checks are recomputed in the same reader scope.
+
+Parent raw accounting verifies 662 manifest entries/663 total files, 5,950
+input hash/physical bindings, 635 source copies, 64 executed-reader records,
+eighteen binary-role copies and all six common-body machine/final hash pairs.
+Separate pure host E1 passes eighteen methods/383 rejection events, with all
+157 manifested files and nine current source copies independently accounted.
+The scoped source review finds only an initial new-adapter body-order error,
+corrected before the actual run without weakening the ordered comparison.
+Evidence hashes and limits are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#selected-policy-final-slot-isolation`.
+
+This is bounded selected-final section-mediated slot evidence, not arbitrary
+alias/memory-safety proof or transfer of the old CPU-free compilation result.
+Source ownership, annotation carriers and separate hostile compilation
+experiments still need authenticated composition. ARM attribute equality does
+not imply function-attribute effectiveness. No native tool or CPU runs in this
+replay; required-cell credit and all global/hardware claims remain unchanged.
+
+The next pure `final_sources.py` adapter is implemented separately. It accepts
+exactly three common C files, four canonical headers and the runtime-source
+manifest; unchanged ownership and annotation predicates recompute fifteen
+textual ownership-function facts and fourteen declaration/definition carriers.
+It preserves the frozen ownership helper's historical CM0-named textual scope
+without treating it as CPU qualification. No file/helper authentication,
+compilation, generated effect, actual provider or final-image binding is
+performed by this pure adapter.
+
+Its synthetic host E1 at workspace `_artifacts/fiber/cmfs-host-e1` passes fifteen
+methods/245 cases, including 236 expected rejections. Parent accounting verifies
+all 2,425 manifest entries/2,426 total files, five current source copies and the
+terminal log. This is not an actual admitted-source replay. Source-admission,
+separately authenticated CPU-free/hostile compiler experiments, selected-final
+placement and whole-cell composition remain pending; no stronger gate is closed.
+See `PORT_ARCHITECTURE_AUDIT.md#source-predicate-adapter-and-host-regressions`.
+
+The following independent `sources_replay.py` closes actual source admission
+for this captured component, not the remaining compiler/placement composition.
+E1 at workspace `_artifacts/fiber/cmsr1` exits0 after deriving all eight roles
+from the admitted Seed and joining the three common C path/hash pairs to
+native providers0/1/2. The unchanged predicates freshly produce fifteen
+ownership facts and 28 annotation anchors. Parent accounting verifies 643
+manifest entries/644 total files, 5,949 input hash/physical bindings, 634
+captured source buffers, eight source copies and two executed predicate buffers.
+
+Its separate synthetic caller suite passes eleven methods/230 rejection events;
+all 146 manifest entries and nine current source copies are independently
+accounted. Current source facts equal the recorded source facts of the earlier
+isolation/attribute receipts, but this metadata comparison neither authenticates
+those complete experiment bundles nor grants their credit. Exact hashes and
+scope are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#authenticated-source-predicate-replay`.
+No compiler, selected final-image inspector, CPU or board runs in this component.
+Required-cell credit remains zero.
+
+The separate retained-experiment admission E3 at workspace
+`_artifacts/fiber/cmex3` exits0. Both historical isolation E4 and attribute E1
+bundles are now admitted with their pinned validators, exact manifests and
+physical input closure. Their complete source facts match freshly recomputed
+predicates. All 58 managed command records bind to actual aggregate/journal/
+stdout/stderr bytes, and all eleven compilation rows bind exact compiler argv,
+original templates, sources, dependencies and manifest-owned outputs.
+
+Independent raw accounting closes 652 manifest entries/653 total files,
+7,598 input hash/physical bindings, 637 source buffers and eight source copies.
+This is historical-record authentication, not another compiler run, freshly
+recomputed effect/negative controls or selected-final proof. No `.d` completeness,
+Thread placement, reference equivalence, full ABI, cell credit, CI or hardware
+qualification is added. The pre-hardening attempt remains separate and is not
+retrospectively promoted. Exact identities, review corrections and independent
+synthetic regression status are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#retained-compiler-experiment-admission`.
+
+The following same-final Thread-placement E1 at workspace
+`_artifacts/fiber/cmth1` exits0. It freshly recomputes the eight-source facts,
+runs the unchanged root/binding/slot inspectors in one immutable actual-image
+scope and joins six Thread annotation anchors to three generated-machine/map
+origins. Parent independent raw ELF symbol/section decoding, full manifest/input
+accounting and map checks verify 677 manifest entries/678 total files, 5,957
+input hash/physical bindings, 642 source buffers, eight source copies and
+eighteen binary copies. The 24-byte Thread input section is mapped into `.text`;
+no separate final output section is required.
+
+The pure helper separately passes twelve synthetic methods/418 rejection
+events; caller orchestration passes five methods/75 rejection events, including
+closing and late-output revocation. Both host manifests, current source copies
+and terminal logs are independently verified. These host suites are not actual
+ELF proof; the actual-image evidence is the separate E1 replay above. Exact
+identities are in
+`PORT_ARCHITECTURE_AUDIT.md#selected-final-thread-placement-join`.
+No function-attribute effects, full compiler-experiment composition, new
+negative controls, full ABI, reference equivalence, cell credit, other
+optimization, CI or hardware qualification is added by this placement slice.
+
+### Selected-Final Common Body Effects Follow-Up
+
+The separate hardened `cmef2` replay exits0 with
+`CURRENT-CM3-SELECTED-FINAL-COMMON-EFFECTS-PASS-NOT-QUALIFIED`.
+The unchanged selected-policy scanner inspects the actual whole machine and
+final images, including all executable bytes and relocations, without filtering
+out ordinary or port functions. It covers 71 machine functions and 72 final
+functions. An additional mandatory common14 catalog binds complete original,
+map and final extents, all 426 body bytes and 53 original/applied references.
+All nonrelocated bytes are preserved; applied words and branches are checked
+against actual section placements. Exact binding10, slot6 and Thread3 common
+origins join to the same machine/final/map.
+
+Parent independent accounting verifies 687 manifest entries/688 total files,
+5,961 input hash/physical bindings, 646 source buffers, eight source copies and
+eighteen binary copies. Raw ELF32 symbol/section/REL decoding independently
+checks the fourteen bodies and reference records; Thumb branch-bit decoding
+also verifies applied destinations. Separate synthetic suites pass sixteen
+leaf methods/277 rejection events and nine caller methods/353 rejection events.
+Their manifests and current source copies are independently checked.
+
+This is a bounded selected-image effect/preservation proof, not a fresh compiler
+experiment or attribute-only suppression proof. The common-only hostile effect
+predicate remains unchanged and is not applied to a filtered whole image.
+Historical `cmef1` remains a pre-hardening attempt, not the accepted current
+source checkpoint. Exact identities and review fixes are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#selected-final-common-body-effects`.
+No runtime C/ASM, public5/port8, frame layout or pinned FreeRTOS source changes.
+Fresh composition of retained common compiler experiments, ABI/control evidence
+and the full archive cell remains pending; required-cell credit stays zero.
+There is no new reference-parity, other-optimization, hosted-CI or board claim.
+
+### Retained Common Lowering Effects Follow-Up
+
+The separate `cmlow1` actual replay exits0 with
+`CURRENT-CM3-RETAINED-COMMON-LOWERING-EFFECTS-PASS-NOT-QUALIFIED`.
+It readmits both retained common experiments through the unchanged admission
+constructor, recomputes the eight-source facts and authenticates all 58 command
+records. A new pure adapter derives twelve distinct capture-owned aggregate/
+LTRANS ET_REL inputs from six fixed groups. The unchanged attribute predicate
+and shape checker inspect each actual image; none of the historical effect
+records is used as a verdict. Three annotation-mutant pairs and the unprotected
+stress pair are also rejected by the original clean predicate: eight fresh
+predicate rejections over retained bytes, not eight new compiler executions.
+
+Parent independent accounting verifies all 668 manifest entries/669 total
+files, 7,602 input hash/physical bindings, 641 source buffers, eight source
+copies and twelve machine copies. Independent raw ELF32 section/symbol/REL
+decoding checks 116 protected body records, 504 reference records, body/mapped
+data hashes and actual undefined symbols. Separate synthetic suites pass
+fifteen leaf methods/183 rejection events and six caller methods/115 rejection
+events; their manifests and current source copies are independently checked.
+
+The adapter host tests use a real unchanged shape checker but mocked effect
+predicates/ELF storage; caller tests cover terminal/copy joins, not complete
+orchestration. Actual machine evidence is the separate replay, not those host
+fixtures. Exact identities are in
+`PORT_ARCHITECTURE_AUDIT.md#retained-common-lowering-effects`.
+Worker execution/options, dependency completeness and hostile compile flags
+are not freshly reconstructed. Full compiler/cell composition, selected-final
+effect transfer, other optimizations, CI and hardware remain separate.
+Runtime C/ASM, pinned reference source and all historical receipts are unchanged.
+
+### Retained Compiler Worker Chains Follow-Up
+
+The separate `cmwc1` actual replay exits0 with
+`CURRENT-CM3-RETAINED-WORKER-CHAINS-PASS-NOT-QUALIFIED`.
+It reuses only the unchanged admission constructor, not an earlier run verdict.
+All 58 retained common experiment command records and fresh source facts are
+authenticated again. A new leaf derives six exact lower commands and ordered
+IR replacement cohorts; original parsers freshly inspect saved WPA/LTRANS
+arguments, responses and verbose compiler/assembler transcripts. Resolved
+worker hashes come from the independently admitted native capture. The original
+specs equal actual dumpspecs stdout, and the original adapter reproduces the
+retained no-auto-gcov specs byte for byte. Additional guards reject actual
+invocation counterflags, duplicate hostile flags and target/partition drift.
+
+Parent independent raw accounting verifies 737 manifest entries/738 total
+files, 7,606 input hash/physical bindings, 645 source buffers, eight source
+copies, 77 worker input copies and 51 executed-reader records. Independent
+stdlib parsing checks all twelve reported worker argv records, six assembler
+argv records, response/IR ordering, intermediate/machine hashes and specs bytes.
+Separate synthetic suites pass eighteen leaf methods/348 rejection events and
+five caller methods/110 rejection events; both manifests/source copies are
+independently checked. The leaf host suite uses real unchanged saved-byte
+parsers with explicit synthetic path-admission and machine-header stubs.
+
+This is retained compiler-reported execution, not an OS process trace or a new
+compiler execution. Resolution/wrapper semantics, dependency completeness,
+slim-IR/compile facts, selected-final transfer, full archive-cell composition,
+other optimizations, CI and hardware remain separate. Required-cell credit is
+zero. No runtime C/ASM, public5/port8, frame layout, FreeRTOS source or historical
+receipt changes. Exact identities and review corrections are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#retained-compiler-worker-chain-replay`.
+
+### Retained Compile Facts Follow-Up
+
+The additive compile-fact adapter derives three isolation and eight hostile
+attribute compile plans from independent native templates. It reconstructs
+isolated/private include roots and hostile flags, reproduces every private
+annotation/stress source copy, reparses both complete dependency inventories
+and compares actual slim-IR ELF section structure with retained readelf output.
+Old CompileDependenciesVerified and SlimIR booleans do not grant a new verdict.
+
+The raw slim-IR leaf independently decodes ELF32 headers, section names and
+section headers, checks payload bounds/links/alignments and hashes, and joins
+all seven fields returned by the unchanged readelf parser. Nonempty LTO
+sections are required; nonempty executable fallback sections reject. This is
+container structure, not GCC IR semantics or source-to-machine equivalence.
+
+Separate synthetic suites pass nineteen compile-leaf methods/642 rejection
+events, sixteen slim-leaf methods/163 rejection events and five caller methods/
+112 rejection events. Their exact manifests and source copies are independently
+checked. Dependency/slim callbacks are explicit mocks in the compile-leaf suite;
+the slim suite uses real unchanged header/readelf parsers over synthetic ELF.
+The caller suite covers terminal/copy joins, not complete orchestration.
+
+The actual `cmcompile1` replay exits zero. Independent stdlib-only audit closes
+837 manifest entries/838 files, 7,604 hash/physical-identity inputs, all 643
+source buffers, eight source-input copies, 179 compile-input copies and 53
+reader bindings. It independently decodes 327 raw section records and retained
+readelf rows, checks twenty-two complete dependency files/190 absolute tokens,
+and closes all 62 private source members. No compiler is executed.
+
+Required-cell credit stays zero. This compile-only receipt establishes no
+same-scope composition; the follow-up below records the later bounded join.
+The outer archive-cell gate remains pending. Runtime C/ASM, public5/port8, frame
+layout, FreeRTOS source and historical receipts are unchanged. Bounded source,
+host and actual-run records are maintained in
+`PORT_ARCHITECTURE_AUDIT.md#retained-compile-fact-replay`.
+
+### Same-Scope Compiler Fact Composition Follow-Up
+
+The additive `compiler_experiments_replay.py` now defines one admitted corpus
+and one immutable reader for all eleven compile, six worker-chain and twelve
+machine-effect inspections. It explicitly joins each fresh compile output to
+the ordered WPA cohort and each aggregate/worker image to the effect input.
+The fixed mutant replacement positions, stress-only cohorts, positive-engine
+lower flags, intermediate/response/specs/transcript hashes and four independent
+tool identities are checked. No prior replay verdict is consumed.
+
+Host E1 passes thirteen synthetic methods/424 rejection events, with zero
+failures/errors/skips. Parent independently closes sixteen manifest entries/
+seventeen files, 409,471 manifested bytes and thirteen exact source copies.
+The host covers joins, union/copies, terminal guards and mocked physical-file
+identities, not actual admission, fresh leaf execution or full orchestration.
+A separate historical-shape diagnostic fits all six cohorts but grants no
+one-reader proof. The subsequent actual `cmcompose1` replay exits zero. Parent
+raw audit closes 912 manifest entries/913 files, 7,610 inputs, 649 source
+buffers, eight source-input copies, 248 union copies and 54 reader bindings.
+It independently binds 327 slim-IR section records, twenty-two dependency files,
+twelve compiler-reported worker argv records, six assembler argv records and
+116 machine body/symbol hashes to actual bytes. The protected bodies contain
+504 reference rows; all effect metadata together contains 1,010 rows referencing
+1,008 distinct raw relocations across the twelve machine files.
+
+Complete archive-cell qualification, global freeze, CI and hardware remain
+separate; required-cell credit is zero. In particular, the five original Native
+archive negative-link outcomes do not transfer to the selected archive, whose
+members3/4/5 changed. Five fresh selected-route controls remain required. Exact
+identities and transfer boundaries are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#same-scope-compiler-fact-composition`.
+
+### Retained Declaration Follow-Up
+
+An additive declaration caller independently admits the retained five-probe
+corpus and freshly reconstructs sources, flags, twelve command records, ten
+dependency inventories, accepted/undeclared classifications, two slim containers
+and twelve preprocessed declarations. Original nine-provider metadata is not
+selected-policy provider ABI/type/ownership evidence. The exact input union,
+eight-source joins, negative-object absence and output seals are explicit.
+
+The focused caller host suite passes thirteen methods/316 rejection events;
+its sixteen-entry/seventeen-file manifest and thirteen source copies close
+independently. A separate declaration-only slim parser suite passes eleven
+methods/110 rejection events. Its reviewed delta permits only the observed
+empty `.gnu.lto_.symtab.<hex>` container form, without relaxing the common
+compile parser. A two-object diagnostic independently checks 59 raw section
+records, but is not full capture admission. The subsequent actual `cmdecl1`
+replay exits zero. Independent stdlib audit closes 779 manifest entries/780
+files, 6,621 hash/physical inputs, 638 source buffers, 140 evidence copies and
+54 reader bindings. It reparses all ten dependency inventories/140 path tokens,
+checks the twelve complete command journals/streams, both raw object section
+tables and three actual absent negative objects. The twelve CPP declarations
+belong to the saved accepted probe, not a new compilation or selected-provider
+type proof. Neither host nor actual replay grants complete-cell, CI or hardware
+credit. Source pins and artifact identities are recorded in
+`PORT_ARCHITECTURE_AUDIT.md#retained-declaration-fact-replay`.
+
+### Original Zero-Inclusive Census Inputs
+
+Two separate captured-tool inspections now retain unfiltered `objdump -z`
+output for the original O2-LTO/archive emitted machine/final pair. The old
+machine dump elided seven zero ranges and is not silently rewritten. Reviewed
+E2 collector/host results close fourteen actual files and 267 synthetic host
+files independently; the two actual stdout streams equal E1 byte-for-byte.
+This closes dump acquisition only, not a fresh instruction/REL census,
+selected-policy twin equality or the archive-cell gate. No compiler/link rerun,
+required-cell, CI or hardware credit is granted. Exact identities and reviewed
+collector fixes are in
+`PORT_ARCHITECTURE_AUDIT.md#original-zero-inclusive-dump-collection`.
+
+### Selected Provider Provenance Follow-Up
+
+Actual `cmproviders1` exits zero after one-reader source/declaration/selected
+provider inspection. Three strict slim containers, six dependency inventories,
+fifteen provider journals, 29 function/two cohort definitions and selected
+archive/WPA/final-input joins are freshly recomputed. Independent raw accounting
+closes 867 manifest entries/868 files, 6,624 input identities, 118 selected ELF
+section records and 225 input copies. The separate synthetic host suite passes
+fifteen methods/456 expected rejections. No new compiler execution or provider
+CPP reflection is asserted; C signature, source/IR implementation semantics,
+whole-cell qualification, CI and hardware remain separate. Exact identities are
+in `PORT_ARCHITECTURE_AUDIT.md#selected-provider-provenance-replay`.
+
+### Fresh Selected-Archive Link Controls
+
+The separate actual `cmslc2` driver run exits zero with six links, five fresh
+control compilations, one selected-parent reverse archive and thirty managed
+commands. All five intended negative links leave no image. Parent independent
+audit closes 1,033 manifest entries/1,034 files, 6,805 input identities and 629
+source buffers. Independent raw archive checks confirm only state member1
+changes and the exact 48-row v1-to-v2 index substitution. These actual selected
+outcomes replace neither source/IR semantics nor general weak-alias claims.
+Subsequent review requires normal-save metadata ownership hardening; this run
+remains pre-hardening evidence, not adversarial filesystem acceptance. The
+provenance caller similarly needs guarded recovery. Neither issue is a firmware
+runtime finding or evidence of corruption in the captured successful runs.
+Required-cell, CI and hardware credit remain zero or unasserted. Identities are
+in `PORT_ARCHITECTURE_AUDIT.md#fresh-selected-route-link-control-driver`.
+
+The subsequent guarded provider replay `cmproviders2` separately exits zero;
+its exact manifest, input physical identities and copies pass an independent
+raw audit. Current provider host coverage is 22 methods/474 rejection events.
+It supersedes the pending provider recovery-hardening requirement above, not
+the historical capture or its hashes. The separate original whole-image replay
+`cmcensus1` now also exits zero: 71 machine/72 final functions, 272/530 reference
+rows, own-side load twins and exact selected/original emitted-byte equality.
+Independent raw ELF/archive/manifest/input auditing passes. Its scope does not
+grant selected ordinary twins, new reference parity or source/IR semantics.
+The separate guarded selected-link run `cmslc3` also exits zero: six actual
+links, five fresh control compiles and five causal rejections. Independent
+raw journal/manifest/input/archive auditing passes. These are newly executed
+link controls, not new reference parity, whole-cell, CI or hardware credit.
+
+The new pure selected-experiment leaf now reuses the original selected-port
+worker/options/specs/definition and success predicates without another admission
+or output wrapper. Two retained host runs each pass 21 methods/288 negative
+diagnostics; independent manifests and current/copied source hashes close.
+Host machine inspectors are explicit synthetic stubs. Metadata projection from
+the actual selected capture passes, but is not actual ELF inspection, same-reader
+common/selected composition or a new required-cell result. Exact identities and
+limits are recorded in `PORT_ARCHITECTURE_AUDIT.md#pure-selected-compiler-experiments`.
+
+The subsequent same-caller actual replay `cmcompose2` exits zero after one
+admission/immutable-reader scope freshly inspects all nine common/selected
+worker chains and eighteen effect machines. Parent independent raw accounting
+closes 1,078 manifest entries, 7,613 input identities, 218 function-body records
+and 1,052 function reference rows. Two integration host runs pass 21 methods/
+503 rejection diagnostics. This extends the saved compiler-fact join, not
+FreeRTOS final-reference parity or whole-cell acceptance. The new stress
+dependency/slim/import helper separately passes fifteen/149 host scenarios,
+but is not integrated into that actual replay. No runtime C/ASM changes,
+native compiler commands, required-cell, CI or hardware credit are claimed.
+See `PORT_ARCHITECTURE_AUDIT.md#common-and-selected-compiler-fact-actual-replay`.
+
+The following ALL5 host checkpoint extends that same leaf/caller, rather than
+introducing another replay wrapper: all five selected/stress compilations,
+ten dependency files, 135 consumed memberships, five strict slim containers and
+five complete import lists join the existing three selected WPA cohorts.
+Independent parent host repetitions pass 20 methods/381 rejection diagnostics
+for the leaf and 26 methods/665 for the caller. Original dependency/undefined
+parsers run on synthetic snapshots; machine stubs remain explicit in the caller
+host. Actual ALL5 replay and raw audit are recorded separately below. This
+is not a new FreeRTOS assembly comparison or required-cell result. See
+`PORT_ARCHITECTURE_AUDIT.md#all-five-compile-fact-integration-host`.
+
+Fresh `cmcompose3` subsequently exits zero with source closure true. Its one
+admission/reader recomputes sixteen complete compile facts, thirty-two dependency
+files, sixteen strict slim containers, nine worker chains/eighteen effect images
+and five selected import lists. Independent raw accounting closes 7,615 input
+bindings, 498 ELF section records, 218 reported function bodies and all 1,052
+function-owned reference rows in those bodies. Eleven in-memory audit controls
+reject; no actual evidence or historical receipt is rewritten. This closes the
+ALL5 retained-compiler-fact component only, not a new Native/FreeRTOS comparison,
+whole-cell credit, global software freeze, hosted CI or hardware qualification.
+The same-caller remaining whole-cell integration is specified in
+`tools/fixtures/cm3_current_lto_archive_port_policy/WHOLE_CELL_INTEGRATION_PLAN.md`;
+see `PORT_ARCHITECTURE_AUDIT.md#all-five-compile-fact-actual-replay` for receipts.
+
+The same caller's subsequent `cmcompose4` replay exits zero after freshly joining
+declaration/provider provenance in that one admitted reader. Five declaration
+probes, two accepted containers, three actual provider objects, 29 function/two
+cohort definitions and raw archive/WPA input provenance join the all-five compile
+facts. Stdlib-only raw E2 accounting closes eighteen unique containers and
+forty-two unique dependency files, without rerunning native tools or changing
+FreeRTOS/runtime assembly. This is not a new assembly/reference comparison or
+whole-cell result. Final-worker execution provenance and final-image composition
+remain pending; see `PORT_ARCHITECTURE_AUDIT.md#same-reader-declaration-and-provider-provenance`.
+
+The later source-only final-worker integration uses the SAME caller/reader and
+original retained WPA/LTRANS/assembler parsers. In-memory host and retained-input
+diagnostics pass without new builds or evidence outputs; three filesystem tests
+and fresh sealed admission/closing remain pending for that revision. This is not
+a new FreeRTOS assembly comparison, final-image effect proof or complete cell.
+See `PORT_ARCHITECTURE_AUDIT.md#selected-final-worker-same-reader-source-integration`.
+
+The subsequent same-caller auxiliary-corpus source integration authenticates
+retained collector/control bytes and joins independent input roles. Its focused
+stdout-only diagnostics are not new FreeRTOS assembly comparisons, fresh native
+execution, final-image/control-cause proof or whole-cell qualification. See
+`PORT_ARCHITECTURE_AUDIT.md#auxiliary-corpus-same-caller-source-integration`.
+
+The following original-image census integration executes the frozen generic
+whole-executable/vector/load predicates in that same caller's reader. A separate
+retained-input diagnostic parses real original Native ELF bytes, while focused
+host tests cover source/capture/archive/count joins and foreign-Reference rejection.
+This is not a new Native-versus-FreeRTOS canonical parity result, all-profile
+optimization gate, complete whole-cell/control campaign or hardware evidence.
+See `PORT_ARCHITECTURE_AUDIT.md#original-image-census-same-reader-source-integration`.
+
+The next same-reader source slice replays the unchanged selected-final six-root
+canonical predicate over the admitted selected Native and original FreeRTOS
+Reference machine/final/map/startup/disassembly roles. A focused retained-byte
+diagnostic parses the actual twelve roles and closes the six canonical bodies;
+twenty in-memory corruptions of the final-proof join are rejected. Those are
+bounded machine-root/ledger/ownership results, not byte-identical implementations,
+whole-image common-effect coverage, a fresh sealed whole-cell receipt, all-profile
+optimization qualification, CI or hardware evidence. Runtime C/ASM are not edited.
+See `PORT_ARCHITECTURE_AUDIT.md#selected-final-canonical-roots-same-reader-integration`.
+
+The subsequent selected-image source slice adds the unchanged Native runtime
+binding, section-mediated current-slot and three-function Thread-placement
+predicates to that SAME reader. A retained-byte diagnostic authenticates22 input
+files, transfers only two byte-identical raw ARM attribute sections, checks30
+mandatory definitions, six common slot bodies and three Thread functions, and
+rejects20 additional in-memory proof mutations. Source facts are freshly
+recomputed there; provider facts remain explicitly historical. This is neither
+Reference binding/slot qualification nor whole-image effect, full ABI, all-mode,
+whole-cell, CI or hardware evidence. No Runtime C/ASM is edited. See
+`PORT_ARCHITECTURE_AUDIT.md#selected-image-bindings-slot-and-thread-integration`.
+
+The following source slice supplies the unchanged whole-selected-image common
+effect predicate with that same FinalImage and fresh provider IR definitions.
+Its retained-byte diagnostic validates28 image-evidence bindings, two raw
+objdump producers, fourteen common functions and53 applied common references;
+both complete executable images are scanned. This is bounded body preservation
+and recognized-effect evidence, not general instruction equivalence, hostile
+flag causality, all-profile optimization qualification, whole-cell/CI or hardware
+credit. No runtime C/ASM is edited or native compiler executed. See
+`PORT_ARCHITECTURE_AUDIT.md#selected-whole-image-common-effects-integration`.
+
+The next same-reader source slice additionally inspects BOTH original Native
+ordinary/emitted runtime binding twins and the original emitted Native/FreeRTOS
+six-body canonical pair. All56 evidence bindings and nine original inspector
+journals belong to their own capture/tool/ELF/map roles; selected Native cannot
+replace original Native. The terminal join rederives roles from exact raw
+receipt/manifest bytes and rejoins five prescribed root/binding origins. A
+focused actual-ELF diagnostic passes those components and rejects71 additional
+in-memory terminal mutations. It creates no new build or sealed receipt and
+grants no whole-cell, global-mode, CI or hardware credit. No runtime C/ASM is
+edited. See
+`PORT_ARCHITECTURE_AUDIT.md#original-runtime-twins-and-canonical-pair-integration`.
+
+A subsequent pure source leaf replays five retained selected-archive link-control
+causes from their own source mutations, ten dependency files, five slim objects,
+raw archive/provider authority and exact diagnostics. The actual retained-byte
+component diagnostic authenticates1140 bindings and rejects120 fact/input-plan
+mutations, including self-consistent foreign link recipes. The full route is
+joined to independently admitted provider/compiler inputs. Main-caller wiring
+and physical/output closure remain pending; no new compiler, whole-cell,
+assembly-parity, all-mode, CI or hardware credit is claimed. Runtime C/ASM is
+untouched. See
+`PORT_ARCHITECTURE_AUDIT.md#retained-selected-link-control-causal-leaf`.
+
+That causal leaf is now source-integrated in the SAME compiler-experiment
+caller/reader/union/terminal join. The independently captured Native linker is
+the only new binding in the projected1700-file union. The complete current
+inspect_corpus substage passes all14 inspectors on actual retained bytes;
+physical-path callbacks there remain Path.resolve facades and full admission/
+output closure is not run. The non-filesystem synthetic host passes81/81 methods
+with2823 expected rejections, while three scratch-filesystem methods remain
+omitted. New raw control-inspector results in that host are explicitly mocked,
+separate from the actual retained-byte replay. There is no new Runtime C/ASM,
+assembly-parity, whole-cell, all-profile, CI or hardware qualification claim.
+See `PORT_ARCHITECTURE_AUDIT.md#selected-link-control-same-caller-integration`.
+
+The next bounded helper routes the fixed172 private control files through the
+unchanged guarded owner and freezes each case before its first immutable
+consumer. A stdout diagnostic passes the actual frozen32 transport/two canonical
+controls on retained Native/Reference ELF bytes, using actual owner/reader logic
+on an in-memory filesystem. This is not physical output testing or a sealed
+whole-cell run; main-caller private lifecycle wiring remains pending. Runtime
+C/ASM, frozen predicates and hardware status are unchanged. See
+`PORT_ARCHITECTURE_AUDIT.md#guarded-private-control-writer`.
+
+The guarded controls are now source-integrated in that SAME main caller/reader/
+core/output. A complete current inspect_corpus substage passes all15 inspectors,
+the actual32+2 retained-ELF controls and53 private-join rejection checks on the
+maintained filesystem model. Actual exception-body/model revocation is checked,
+not full run/admission or physical output orchestration. No Runtime C/ASM,
+fresh native command, whole-cell credit, all-mode/CI or hardware qualification
+is implied. See
+`PORT_ARCHITECTURE_AUDIT.md#guarded-private-controls-same-caller-integration`.

@@ -1379,6 +1379,16 @@ Each FPU/MVE port must state:
 - how FPCCR lazy-stacking bits are configured or intentionally left untouched;
 - whether pre-start FP code is part of the validation case.
 
+Callback CPU-state guards must distinguish owned FPCCR policy from hardware
+allocation history. Compare the port-owned `ASPEN`/`LSPEN` bits, not whole-register
+equality across an interruptible callback: permitted nested exceptions can
+legitimately change allocation/readiness bookkeeping. This does not make
+`LSPACT` unconstrained. The selected port must state and test its phase contract:
+pre-save lazy preservation may complete (`1 -> 0`); first start and post-save
+scheduler selection that require completed preservation must reject pending
+`LSPACT`. Test status transitions against the same snapshot without recapturing,
+and retain policy-corruption and phase-violation negative controls separately.
+
 Current v2 policy:
 
 - `FIBER_PORT_HAS_EXTENDED_FP_CONTEXT` requires both scalar FP compiler

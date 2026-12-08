@@ -136,8 +136,11 @@ function Find-ArmGcc {
 }
 
 function Find-CmsisCore {
-    if (Test-CmsisCorePath $CmsisCore) {
-        return (Resolve-Path $CmsisCore).Path
+    if (-not [string]::IsNullOrWhiteSpace($CmsisCore)) {
+        if (Test-CmsisCorePath $CmsisCore) {
+            return (Resolve-Path -LiteralPath $CmsisCore).Path
+        }
+        throw "Explicit CMSIS core path is missing required headers: $CmsisCore"
     }
 
     $workspace = Join-Path $env:USERPROFILE "Documents\my_workspace"

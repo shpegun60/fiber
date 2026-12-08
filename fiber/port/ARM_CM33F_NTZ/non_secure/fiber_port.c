@@ -375,6 +375,8 @@ void fiber_port_capture_scheduler_cpu_state(
 	state->psplim = fiber_port_cpu_read_psplim();
 	state->cpacr = fiber_portCPACR_REG;
 	state->fpccr = fiber_portFPCCR_REG;
+	/* Scheduler entry follows high-FP preservation, unlike save preflight. */
+	FIBER_REQUIRE((state->fpccr & fiber_portFPCCR_LSPACT_BIT) == 0u, 'E');
 	fiber_portCOMPILER_BARRIER();
 }
 
@@ -390,7 +392,14 @@ void fiber_port_validate_scheduler_cpu_state(
 	FIBER_REQUIRE(fiber_port_cpu_read_faultmask() == before->faultmask, 't');
 	FIBER_REQUIRE(fiber_port_cpu_read_psplim() == before->psplim, 'L');
 	FIBER_REQUIRE(fiber_portCPACR_REG == before->cpacr, 'e');
-	FIBER_REQUIRE(fiber_portFPCCR_REG == before->fpccr, 'E');
+	/* IRQs may advance lazy status; this NTZ port owns only ASPEN/LSPEN. */
+	const uint32_t fpccr_policy_mask =
+			fiber_portFPCCR_ASPEN_BIT | fiber_portFPCCR_LSPEN_BIT;
+	FIBER_REQUIRE(((fiber_portFPCCR_REG ^ before->fpccr) &
+			fpccr_policy_mask) == 0u, 'E');
+	/* Neither the captured nor the live post-save state may have a pending save. */
+	FIBER_REQUIRE(((before->fpccr | fiber_portFPCCR_REG) &
+			fiber_portFPCCR_LSPACT_BIT) == 0u, 'E');
 	fiber_port_fpu_require_configured();
 	fiber_portCOMPILER_BARRIER();
 }
